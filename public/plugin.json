@@ -1,0 +1,35 @@
+{
+  "main": "index.html",
+  "logo": "logo.svg",
+  "preload": "preload.js",
+  "features": [
+    {
+      "code": "main",
+      "explain": "通过模拟键盘输入，解决禁止粘贴的限制",
+      "cmds": [
+        {
+          "type": "text",
+          "label": "键盘粘贴",
+          "cmd": ""
+        },
+        {
+          "type": "hotkey",
+          "label": "输入剪贴板",
+          "cmd": "alt+v"
+        }
+      ]
+    },
+    {
+      "code": "input",
+      "explain": "通过快捷键触发输入",
+      "mainHide": true,
+      "cmds": [
+        {
+          "type": "hotkey",
+          "label": "输入剪贴板",
+          "cmd": "alt+v"
+        }
+      ]
+    }
+  ]
+}

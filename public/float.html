@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>悬浮球</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: none;
+      overflow: hidden;
+      height: 100%;
+    }
+    .float-ball {
+      width: 56px;
+      height: 56px;
+      border-radius: 28px;
+      background: rgba(25, 118, 210, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      -webkit-app-region: drag;
+      user-select: none;
+      position: relative;
+    }
+    .btn {
+      -webkit-app-region: no-drag;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:active {
+      transform: scale(0.95);
+    }
+    .icon {
+      width: 26px;
+      height: 26px;
+      fill: white;
+      pointer-events: none;
+    }
+    .status {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      white-space: nowrap;
+      display: none;
+      z-index: 100;
+    }
+    .status.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="float-ball" id="ball">
+    <button class="btn" id="btn">
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+      </svg>
+    </button>
+    <div class="status" id="status">正在输入...</div>
+  </div>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search)
+    const inputText = urlParams.get('text') || ''
+
+    const btn = document.getElementById('btn')
+    const status = document.getElementById('status')
+
+    // 点击执行输入
+    btn.onclick = function(e) {
+      e.preventDefault()
+      e.stopPropagation()
+
+      if (inputText) {
+        // 显示状态
+        status.textContent = '正在输入...'
+        status.classList.add('show')
+        // 通知主窗口执行输入
+        window.utools.sendToParent('float-input', inputText)
+        // 1秒后隐藏状态
+        setTimeout(function() {
+          status.classList.remove('show')
+        }, 1000)
+      }
+    }
+
+    // 阻止双击等事件传给拖动区域
+    btn.ondblclick = function(e) {
+      e.preventDefault()
+      e.stopPropagation()
+    }
+    btn.onmousedown = function(e) {
+      e.stopPropagation()
+    }
+    btn.onmouseup = function(e) {
+      e.stopPropagation()
+    }
+  </script>
+</body>
+</html>
